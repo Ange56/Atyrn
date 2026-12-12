@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Support Atyrn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#E8ECE7;--surface:#F6F8F4;--fg:#16201B;--muted:#56635B;--line:#CBD3CB;--accent:#1F6A59;--ink:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0B100E;--surface:#161E1A;--fg:#E5EBE6;--muted:#9BA9A0;--line:#27332D;--accent:#7BC5B0;--ink:#0E1411}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1rem;background:var(--bg);color:var(--fg);font:1rem/1.5 "Instrument Sans",Arial,sans-serif}
+main{width:100%;max-width:23rem;display:grid;gap:1rem}
+h1,.brand,.big{font-family:"Bricolage Grotesque",Arial,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.03em}
+.brand{font-size:1.4rem}.brand span{color:var(--accent)}
+h1{font-size:2.1rem}
+p{margin:0}.muted{color:var(--muted);font-size:.9rem}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+button{font:600 1rem "Instrument Sans",Arial,sans-serif;min-height:3.2rem;border-radius:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;touch-action:manipulation}
+button[aria-pressed="true"]{border:2px solid var(--accent);color:var(--accent)}
+#give,#again{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+button:disabled{opacity:.6}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#done{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.5rem 1rem;display:grid;gap:.8rem}
+[hidden]{display:none!important}
+.big{font-size:2.6rem;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <span class="brand">atyrn<span>.</span></span>
+
+  <section id="form" style="display:grid;gap:1rem">
+    <h1>Support the quiet life.</h1>
+    <p>Give without talking to anyone.</p>
+    <div class="amounts" role="group" aria-label="Amount">
+      <button type="button" aria-pressed="false">2 €</button>
+      <button type="button" aria-pressed="true">5 €</button>
+      <button type="button" aria-pressed="false">10 €</button>
+    </div>
+    <button type="button" id="give">Donate 5 €</button>
+  </section>
+
+  <section id="done" aria-live="polite" hidden>
+    <p class="big" id="sum"></p>
+    <p><b>Donation sent.</b><br>Thank you. No reply needed.</p>
+    <button type="button" id="again">Donate again</button>
+  </section>
+
+  <p class="muted">Fake donation for a school project. No real money, no data collected. Turn your sound on.</p>
+</main>
+<script>
+var amount = '5 €', ctx;
+var form = document.getElementById('form'), done = document.getElementById('done'), give = document.getElementById('give');
+var choices = document.querySelectorAll('.amounts button');
+choices.forEach(function (b) {
+  b.onclick = function () {
+    amount = b.textContent;
+    choices.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    give.textContent = 'Donate ' + amount;
+  };
+});
+
+function note(freq, start, length, type) {
+  var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + start;
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.3, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + length);
+}
+
+give.onclick = function () {
+  // The audio must be unlocked during the tap, or phones block it.
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+  } catch (e) {}
+  give.disabled = true; give.textContent = 'Sending…';
+  setTimeout(function () {
+    form.style.display = 'none'; done.hidden = false;
+    document.getElementById('sum').textContent = amount;
+    if (ctx) {               // "cha-ching!"
+      note(988, 0, 0.12, 'square');
+      note(1319, 0.1, 0.7, 'square');
+      note(2637, 0.1, 0.9, 'sine');
+    }
+  }, 900);
+};
+
+document.getElementById('again').onclick = function () {
+  done.hidden = true; form.style.display = 'grid';
+  give.disabled = false; give.textContent = 'Donate ' + amount;
+};
+</script>
+</body>
+</html>
