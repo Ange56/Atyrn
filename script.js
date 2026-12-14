@@ -11,8 +11,8 @@
     digest: ['Smart conversation summary', 'Atyrn sits on top of WhatsApp, Instagram and other apps. It reads the group chat for you, removes the small talk and keeps only what needs an action. It also condenses your Instagram feed into the few posts and reels that matter to you.', 'Feature 2 of 6'],
     map: ['Anti-social navigation', 'Like a map app, but it computes the route with the fewest people on it. It avoids shopping streets, crowds and events, and can avoid one specific person.', 'Feature 3 of 6'],
     auto: ['Automatic social life', 'Atyrn answers invitations for you, finds the best date for an event, remembers birthdays and writes polite excuses.', 'Feature 4 of 6'],
-    avoid: ['De-meeting', 'The opposite of a dating app. You list the people you want to avoid. Atyrn warns you if you might run into them and suggests another time.', 'Feature 6 of 6'],
-    play: ['De-socialization challenges', 'Daily challenges to enjoy being alone: "0 interaction today", "Avoid-everyone route", "Summarize 3 conversations". Badges, levels and stats.', 'Feature 5 of 6']
+    avoid: ['Un-meeting', 'The opposite of a dating app. You list the people you want to avoid. Atyrn warns you if you might run into them and suggests another time.', 'Feature 6 of 6'],
+    play: ['Challenges', 'Daily challenges to enjoy being alone: "0 interaction today", "Avoid-everyone route", "Summarize 3 conversations". Badges, levels and stats.', 'Feature 5 of 6']
   };
   var current = 'welcome';
   function show(id) {
